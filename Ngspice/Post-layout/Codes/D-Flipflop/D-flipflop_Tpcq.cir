@@ -1,0 +1,213 @@
+**D-Flipflop
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.global gnd vdd
+.param LAMBDA=0.09u
+.param width_N=1.8u
+.param width_P=2*width_N
+
+VDD vdd gnd 1.8
+Vin D gnd PULSE(0 1.8 0 0.1n 0.1n 7.5n 15n)
+Vclk clk gnd PULSE(0 1.8 2n 0.1n 0.1n 5n 10n)
+.option scale=0.09u
+
+* M1000 qn w56 vdd w_162_n8# CMOSP w=20 l=2
+* +  ad=100 pd=50 as=500 ps=240
+* M1001 q qn vdd w_231_8# CMOSP w=20 l=2
+* +  ad=100 pd=50 as=0 ps=0
+* M1002 w78 clk qn w_183_n49# CMOSN w=20 l=2
+* +  ad=200 pd=100 as=100 ps=50
+* M1003 q qn gnd w_231_n24# CMOSN w=10 l=2
+* +  ad=50 pd=30 as=300 ps=160
+* M1004 w45 w12 w56 w_100_n49# CMOSN w=20 l=2
+* +  ad=200 pd=100 as=100 ps=50
+* M1005 w56 clk vdd w_79_n8# CMOSP w=20 l=2
+* +  ad=100 pd=50 as=0 ps=0
+* M1006 gnd w56 w78 w_199_n91# CMOSN w=20 l=2
+* +  ad=0 pd=0 as=0 ps=0
+* M1007 w12 clk w23 w_14_n95# CMOSP w=40 l=2
+* +  ad=200 pd=90 as=400 ps=180
+* M1008 gnd clk w45 w_116_n91# CMOSN w=20 l=2
+* +  ad=0 pd=0 as=0 ps=0
+* M1009 w23 in vdd w_n7_n28# CMOSP w=40 l=2
+* +  ad=0 pd=0 as=0 ps=0
+* M1010 gnd in w12 w_35_n130# CMOSN w=10 l=2
+* +  ad=0 pd=0 as=50 ps=30
+* C0 clk w56 0.05fF
+* C1 w_183_n49# qn 0.04fF
+* C2 w_162_n8# vdd 0.07fF
+* C3 w_14_n95# clk 0.06fF
+* C4 w56 w45 0.21fF
+* C5 w23 w12 0.41fF
+* C6 clk w78 0.02fF
+* C7 w_231_n24# q 0.03fF
+* C8 qn w56 0.05fF
+* C9 w_79_n8# w56 0.04fF
+* C10 w_n7_n28# vdd 0.09fF
+* C11 clk gnd 0.05fF
+* C12 w56 w12 0.05fF
+* C13 vdd q 0.24fF
+* C14 qn w78 0.21fF
+* C15 w_14_n95# w12 0.06fF
+* C16 gnd w45 0.21fF
+* C17 w_199_n91# w56 0.06fF
+* C18 w_199_n91# w78 0.04fF
+* C19 w_162_n8# qn 0.04fF
+* C20 in w12 0.02fF
+* C21 w_14_n95# w23 0.06fF
+* C22 w_231_8# q 0.04fF
+* C23 w12 gnd 0.37fF
+* C24 w_183_n49# w78 0.04fF
+* C25 w_116_n91# gnd 0.04fF
+* C26 w_199_n91# gnd 0.04fF
+* C27 clk vdd 1.43fF
+* C28 qn q 0.05fF
+* C29 in w23 0.05fF
+* C30 w_35_n130# w12 0.03fF
+* C31 w_231_n24# qn 0.06fF
+* C32 w_231_8# vdd 0.07fF
+* C33 w56 w78 0.02fF
+* C34 w_100_n49# w45 0.04fF
+* C35 qn vdd 0.24fF
+* C36 w_n7_n28# w23 0.06fF
+* C37 w_79_n8# vdd 0.07fF
+* C38 w_162_n8# w56 0.06fF
+* C39 w56 gnd 0.70fF
+* C40 clk w45 0.02fF
+* C41 w_100_n49# w12 0.06fF
+* C42 gnd w78 0.21fF
+* C43 qn clk 0.18fF
+* C44 w_231_8# qn 0.06fF
+* C45 w_79_n8# clk 0.06fF
+* C46 vdd w23 0.45fF
+* C47 in gnd 0.05fF
+* C48 w_116_n91# clk 0.06fF
+* C49 w12 w45 0.02fF
+* C50 w_116_n91# w45 0.04fF
+* C51 w_35_n130# in 0.06fF
+* C52 w_n7_n28# in 0.06fF
+* C53 w_35_n130# gnd 0.03fF
+* C54 clk w23 0.05fF
+* C55 w56 vdd 0.82fF
+* C56 w_100_n49# w56 0.04fF
+* C57 w_183_n49# clk 0.06fF
+* C58 q gnd 0.13fF
+* C59 w_231_n24# gnd 0.05fF
+* C60 w78 0 0.06fF
+* C61 w45 0 0.05fF
+* C62 gnd 0 1.21fF
+* C63 w12 0 1.79fF
+* C64 q 0 0.08fF
+* C65 w23 0 0.09fF
+* C66 vdd 0 0.86fF
+* C67 w56 0 1.00fF
+* C68 clk 0 2.42fF
+* C69 in 0 0.66fF
+* C70 qn 0 0.37fF
+* C71 w_14_n95# 0 1.25fF
+* C72 w_231_8# 0 0.77fF
+* C73 w_162_n8# 0 0.77fF
+* C74 w_79_n8# 0 0.77fF
+* C75 w_n7_n28# 0 1.25fF
+
+* SPICE3 file created from DFF.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_n1_80# D vdd w_n14_74# CMOSP w=40 l=2
++  ad=240 pd=92 as=800 ps=360
+M1001 a_n1_26# clk a_n1_80# w_n14_74# CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1002 a_81_3# a_32_3# vdd w_83_74# CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1003 out a_81_3# gnd gnd CMOSN w=20 l=2
++  ad=100 pd=50 as=600 ps=280
+M1004 a_n1_26# D gnd gnd CMOSN w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1005 out a_81_3# vdd w_117_37# CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1006 a_88_3# clk a_81_3# gnd CMOSN w=40 l=2
++  ad=240 pd=92 as=200 ps=90
+M1007 a_39_3# a_n1_26# a_32_3# gnd CMOSN w=40 l=2
++  ad=240 pd=92 as=200 ps=90
+M1008 a_32_3# clk vdd w_34_74# CMOSP w=40 l=2
++  ad=200 pd=90 as=0 ps=0
+M1009 gnd a_32_3# a_88_3# gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 gnd clk a_39_3# gnd CMOSN w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_32_3# w_34_74# 0.06fF
+C1 vdd a_32_3# 0.87fF
+C2 clk w_34_74# 0.08fF
+C3 vdd clk 0.48fF
+C4 vdd a_81_3# 1.01fF
+C5 D w_n14_74# 0.08fF
+C6 w_117_37# a_81_3# 0.08fF
+C7 vdd w_34_74# 0.11fF
+C8 vdd w_117_37# 0.08fF
+C9 gnd a_n1_26# 0.25fF
+C10 a_n1_80# a_n1_26# 0.41fF
+C11 a_n1_80# w_n14_74# 0.01fF
+C12 a_32_3# a_n1_26# 0.18fF
+C13 a_n1_26# clk 0.07fF
+C14 w_n14_74# clk 0.08fF
+C15 w_83_74# a_32_3# 0.08fF
+C16 w_83_74# a_81_3# 0.06fF
+C17 gnd out 0.25fF
+C18 D clk 0.17fF
+C19 gnd a_39_3# 0.45fF
+C20 gnd a_88_3# 0.45fF
+C21 vdd a_n1_26# 0.03fF
+C22 vdd w_n14_74# 0.09fF
+C23 a_39_3# a_32_3# 0.47fF
+C24 vdd w_83_74# 0.08fF
+C25 gnd a_32_3# 0.10fF
+C26 vdd D 0.10fF
+C27 a_88_3# a_81_3# 0.47fF
+C28 gnd a_81_3# 0.10fF
+C29 vdd out 0.44fF
+C30 a_32_3# clk 0.46fF
+C31 a_32_3# a_81_3# 0.06fF
+C32 w_117_37# out 0.06fF
+C33 a_81_3# clk 0.19fF
+C34 a_n1_26# w_n14_74# 0.06fF
+C35 a_n1_80# vdd 0.44fF
+C36 a_88_3# gnd 0.01fF
+C37 a_39_3# gnd 0.01fF
+C38 out gnd 0.08fF
+C39 gnd gnd 0.74fF
+C40 a_81_3# gnd 1.47fF
+C41 a_n1_26# gnd 0.36fF
+C42 vdd gnd 0.86fF
+C43 a_32_3# gnd 0.92fF
+C44 clk gnd 1.90fF
+C45 D gnd 0.31fF
+C46 w_117_37# gnd 1.25fF
+C47 w_83_74# gnd 1.25fF
+C48 w_34_74# gnd 1.25fF
+C49 w_n14_74# gnd 1.67fF
+
+.control
+tran 0.1n 100n
+run
+plot v(out) v(D)+4 v(clk)+2
+
+* Tpcq: 50% of q - 50% of clk
+meas tran clk_50_rise  WHEN v(clk)=0.9 RISE=3
+meas tran q_50_rise    WHEN v(out)=0.9   RISE=1
+
+
+meas tran clk_50_fall  WHEN v(clk)=0.9 RISE=5
+meas tran q_50_fall    WHEN v(out)=0.9   FALL=2
+
+.endc
+.end
+
+
+* clk_50_rise         =  2.205000e-08
+* q_50_rise           =  2.210744e-08
+* clk_50_fall         =  4.205000e-08
+* q_50_fall           =  4.216606e-08
+
+* Tpcq_rise          =  57.44psec
+* Tpcq_fall          =  116.06psec
